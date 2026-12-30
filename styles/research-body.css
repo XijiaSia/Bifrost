@@ -1,0 +1,82 @@
+/* Research body only: existing header styles remain untouched. */
+.bifrost-page .research-body {
+  --research-section-gap: 28px;
+  --research-heading-size: 28px;
+  --research-subheading-size: 22px;
+  --research-text-size: 16px;
+  --research-publication-gap: 18px;
+  --research-divider: #d2dacf;
+  max-width: none;
+  color: #44534a;
+  font-size: var(--research-text-size);
+  line-height: 1.65;
+}
+.bifrost-page .research-body .research-section {
+  margin: 0 0 var(--research-section-gap);
+  padding: 0 0 var(--research-section-gap);
+  border-bottom: 1px solid var(--research-divider);
+}
+.bifrost-page .research-body .research-section:last-child { border-bottom: 0; margin-bottom: 0; padding-bottom: 0; }
+.bifrost-page .research-body h2 {
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: var(--research-heading-size);
+  font-weight: normal;
+  color: var(--green, #294c3c);
+  margin: 0 0 16px; padding: 0; border: 0;
+}
+.bifrost-page .research-body ul { padding-left: 24px; margin: 0; }
+.bifrost-page .research-body li { margin: 2px 0; }
+.bifrost-page .research-body li::marker { color: var(--green, #294c3c); }
+.bifrost-page .research-body .project-block,
+.bifrost-page .research-body .publication { padding: 0; margin: 0; border: 0; background: transparent; box-shadow: none; }
+.bifrost-page .research-body .project-block h3 {
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: var(--research-subheading-size); font-weight: 600;
+  color: var(--green, #294c3c); margin: 0 0 4px;
+}
+.bifrost-page .research-body .project-fullname { font-size: 15px; font-style: italic; color: #66796b; margin-bottom: 10px; }
+.bifrost-page .research-body .project-fullname p { margin: 0; }
+.bifrost-page .research-body .project-block > p { margin: 0 0 12px; }
+.bifrost-page .research-body .project-links { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 18px; font-size: 14px; color: var(--green, #294c3c); font-weight: 500; }
+.bifrost-page .research-body .project-links p { margin: 0; }
+.bifrost-page .research-body .project-links p + p { border-left: 1px solid var(--research-divider); padding-left: 18px; }
+.bifrost-page .research-body .project-links a,
+.bifrost-page .research-body .publication a { color: var(--green, #294c3c); text-decoration: none; }
+.bifrost-page .research-body a:hover { text-decoration: underline; }
+.bifrost-page .research-body .software-block { display: grid; grid-template-columns: 180px minmax(0, 1fr); align-items: center; gap: 20px; margin: 0 0 12px; }
+.bifrost-page .research-body .software-name { font-family: Georgia, 'Times New Roman', serif; font-size: 20px; color: var(--green, #294c3c); }
+.bifrost-page .research-body .software-name p,
+.bifrost-page .research-body .software-description p { margin: 0; }
+.bifrost-page .research-body .r-icon { display: inline-flex; align-items: center; justify-content: center; width: 30px; height: 28px; margin-right: 8px; border-radius: 6px; background: #d5e8d8; color: var(--green, #294c3c); font-weight: bold; font-size: 19px; line-height: 1; }
+.bifrost-page .research-body .software-description { padding-left: 20px; border-left: 1px solid var(--research-divider); font-size: 15px; }
+.bifrost-page .research-body .publication-list { display: flex; flex-direction: column; gap: var(--research-publication-gap); }
+.bifrost-page .research-body .publication p { margin: 0 0 3px; }
+.bifrost-page .research-body .publication .pubtype { display: inline-block; font-size: 12px; font-weight: normal; line-height: 1.4; color: #267644; background: #d5e8d8; padding: 2px 8px; border-radius: 12px; }
+.bifrost-page .research-body .publication strong { color: var(--green, #294c3c); font-size: 16px; font-weight: 600; }
+.bifrost-page .research-body .pubmeta { font-size: 13px; color: var(--muted, #66736b); }
+@media (max-width: 720px) {
+  .bifrost-page .research-body { --research-heading-size: 25px; --research-section-gap: 24px; }
+  .bifrost-page .research-body .software-block { grid-template-columns: minmax(0, 1fr); gap: 6px; }
+  .bifrost-page .research-body .software-description { padding-left: 0; border-left: 0; }
+  .bifrost-page .research-body .project-links { gap: 8px 12px; }
+  .bifrost-page .research-body .project-links p + p { padding-left: 12px; }
+}
+
+/* Research project links */
+
+.bifrost-page .research-body .project-links a {
+  text-decoration: underline !important;
+  text-underline-offset: 3px;
+  text-decoration-thickness: 1px;
+}
+
+/* Research project container */
+
+.bifrost-page .research-body .project-block {
+  background: #E8EDE5;
+  border: none;
+  border-radius: 6px;
+  padding: 22px 26px;
+  margin: 16px 0 0;
+  box-shadow: none;
+}

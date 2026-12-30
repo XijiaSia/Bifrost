@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" role="img" aria-labelledby="title">
+  <title id="title">Go — board and stones</title>
+  <defs>
+    <mask id="go-grid-cutouts">
+      <rect width="32" height="32" fill="white"/>
+      <circle cx="10" cy="10" r="3" fill="black"/>
+      <circle cx="22" cy="10" r="3" fill="black"/>
+      <circle cx="10" cy="22" r="3" fill="black"/>
+      <circle cx="22" cy="22" r="3" fill="black"/>
+    </mask>
+  </defs>
+  <g fill="none" stroke="#42614f" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="3" y="3" width="26" height="26" rx="2.2"/>
+    <path d="M10 3V29M16 3V29M22 3V29M3 10H29M3 16H29M3 22H29" stroke-width="1.1" mask="url(#go-grid-cutouts)"/>
+    <circle cx="10" cy="10" r="2.5" fill="#42614f"/>
+    <circle cx="22" cy="10" r="2.5"/>
+    <circle cx="10" cy="22" r="2.5"/>
+    <circle cx="22" cy="22" r="2.5" fill="#42614f"/>
+  </g>
+</svg>

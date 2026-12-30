@@ -1,0 +1,166 @@
+/* ==========================================================
+   RESEARCH — header and illustration
+   仅作用于 Research 页面；正文和其他页面沿用共享样式。
+   ========================================================== */
+
+.bifrost-page .research-header {
+  --research-art-width: 200px;       /* 插画宽度 */
+  --research-art-caption-size: 13px; /* 插画说明文字大小 */
+  --research-header-gap: 32px;       /* 左右两栏间距 */
+  --research-art-caption-gap: 10px;  /* 插画与说明文字间距 */
+  --research-lead-size: clamp(16px, 1.8vw, 22px); /* 标题旁的科研理念 */
+  --research-myth-text-size: 16px;    /* 神话背景正文 */
+  --research-heading-gap: 20px;       /* 两块文字之间的最小间距 */
+
+  display: grid !important;
+  grid-template-columns: minmax(0, 1fr) var(--research-art-width);
+  align-items: start;
+  gap: var(--research-header-gap);
+}
+
+/* Research 标题和介绍 */
+.bifrost-page .research-header .research-heading {
+  min-width: 0;
+  min-height: var(--research-art-width);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-self: start;
+  gap: var(--research-heading-gap);
+  margin: 0;
+  padding: 0;
+}
+
+/* Research 与科研理念并排，类似 About 与姓名 */
+.bifrost-page .research-header .research-title-row {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+}
+
+.bifrost-page .research-header .research-title h1 {
+  margin: 0;
+}
+
+.bifrost-page .research-header .research-title-row .lead-in {
+  margin: 0;
+  max-width: none;
+  font-size: var(--research-lead-size);
+  color: var(--green2, #42614f);
+}
+
+/* 左下方的神话名称与解释 */
+.bifrost-page .research-header .research-heading .myth {
+  margin: 0;
+}
+
+.bifrost-page .research-header .myth-description {
+  margin: 6px 0 0;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: var(--research-myth-text-size);
+  font-style: normal;
+  color: #44534a;
+  line-height: 1.65;
+}
+
+.bifrost-page .research-header .myth-description p {
+  margin: 0;
+}
+
+/* 插画区域：右对齐，在横线之上 */
+.bifrost-page .research-header .research-art {
+  width: 100%;
+  max-width: var(--research-art-width);
+  justify-self: end;
+  align-self: start;
+  margin: 0;
+  text-align: center;
+}
+
+.bifrost-page .research-header .research-art-image,
+.bifrost-page .research-header .research-art-image p,
+.bifrost-page .research-header .research-art-image figure,
+.bifrost-page .research-header .research-art-image .quarto-figure {
+  width: 100%;
+  margin: 0;
+}
+
+.bifrost-page .research-header .research-art-image img {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin: 0 auto;
+}
+
+/* 图片下方的独立正文，可在 research.qmd 修改 */
+.bifrost-page .research-header .research-art-caption {
+  margin: var(--research-art-caption-gap) 0 0;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: var(--research-art-caption-size);
+  font-style: italic;
+  color: var(--muted, #66736b);
+  line-height: 1.55;
+  text-align: center;
+}
+
+.bifrost-page .research-header .research-art-caption p {
+  margin: 0;
+  font: inherit;
+  color: inherit;
+}
+
+/* 中等屏幕缩小图片，继续保留左右两栏 */
+@media (max-width: 840px) {
+  .bifrost-page .research-header {
+    --research-art-width: 155px;
+    --research-header-gap: 20px;
+  }
+
+  .bifrost-page .research-header .research-heading {
+    min-height: 0;
+  }
+}
+
+/* 手机端纵向排列，避免标题、插画及说明文字互相挤压 */
+@media (max-width: 560px) {
+  .bifrost-page .research-header {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 20px;
+  }
+
+  .bifrost-page .research-header .research-art {
+    justify-self: center;
+  }
+}
+
+/* ==========================================================
+   PUBLICATION STATUS
+   统一管理所有页面的论文发表状态标签配色
+   ========================================================== */
+
+/* Preprint — 浅绿色 */
+.pubtype.preprint {
+  background-color: #D5E8D8 !important;
+  color: #267644 !important;
+}
+
+/* Published — 深绿色 */
+.pubtype.published {
+  background-color: #294C3C !important;
+  color: #FFFEFA !important;
+}
+
+/* Accepted — 中灰绿色 */
+.pubtype.accepted {
+  background-color: #799682 !important;
+  color: #FFFFFF !important;
+}
+
+/* Teaching section heading links */
+
+.bifrost-page .page-body h2 a {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  text-decoration-thickness: 1px;
+}

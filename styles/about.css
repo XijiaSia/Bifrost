@@ -1,0 +1,436 @@
+/* ==========================================================
+   ABOUT HEADER — 标题、姓名、Email、简介与头像
+   头像右侧，上下框住左侧内容；下方横线保持原位置逻辑。
+   ========================================================== */
+
+.bifrost-page .about-header {
+  --about-portrait-width: clamp(175px, 18vw, 200px);
+  --about-name-size: 24px;
+  --about-email-size: 15px;
+  --about-bio-size: 16px;
+  --about-bio-gap: 12px;
+  display: grid !important;
+  grid-template-columns: minmax(0, 1fr) var(--about-portrait-width);
+  align-items: stretch;
+  column-gap: 32px;
+  row-gap: 16px;
+}
+
+.bifrost-page .about-header .about-heading {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-self: stretch;
+  justify-content: space-between;
+  gap: var(--about-bio-gap);
+  margin: 0;
+  padding: 0;
+}
+
+.bifrost-page .about-title-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 6px 20px;
+}
+
+.bifrost-page .about-title h1 {
+  margin: 0;
+}
+
+.bifrost-page .about-name {
+  font-size: var(--about-name-size);
+  color: var(--green2, #42614f);
+}
+
+.bifrost-page .about-contact-inline {
+  font-size: var(--about-email-size);
+  color: var(--green, #294c3c);
+  max-width: 100%;
+  min-width: 0;
+}
+
+.bifrost-page .about-contact-inline .email-address {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  cursor: text;
+  user-select: text;
+  color: var(--green, #294c3c);
+}
+
+.bifrost-page .about-title-row p {
+  margin: 0;
+}
+
+/* 个人简介：占满头像左侧的可用宽度，最后一行不留额外底部间距 */
+.bifrost-page .about-header .about-bio {
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  color: #44534a;
+  font-size: var(--about-bio-size);
+  line-height: 1.65;
+}
+
+.bifrost-page .about-header .about-bio p {
+  margin: 0 0 8px;
+}
+
+.bifrost-page .about-header .about-bio p:last-child {
+  margin-bottom: 0;
+}
+
+/* 头像：保持原始比例，不裁切 */
+.bifrost-page .about-header .about-portrait {
+  width: 100%;
+  max-width: none;
+  justify-self: end;
+  align-self: start;
+  margin: 0;
+}
+
+.bifrost-page .about-header .about-portrait p,
+.bifrost-page .about-header .about-portrait figure,
+.bifrost-page .about-header .about-portrait .quarto-figure {
+  width: 100%;
+  margin: 0;
+}
+
+.bifrost-page .about-header .about-portrait img {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin: 0;
+}
+
+/* 窄屏：标题与头像并排，简介在下一行占满宽度，仍在横线上方 */
+@media (max-width: 840px) {
+  .bifrost-page .about-header {
+    grid-template-columns: minmax(0, 1fr) 110px;
+    gap: 16px;
+  }
+
+  .bifrost-page .about-header .about-heading {
+    display: contents;
+  }
+
+  .bifrost-page .about-header .about-title-row {
+    grid-column: 1;
+    grid-row: 1;
+    align-self: start;
+    gap: 4px 14px;
+  }
+
+  .bifrost-page .about-header .about-portrait {
+    grid-column: 2;
+    grid-row: 1;
+  }
+
+  .bifrost-page .about-header .about-bio {
+    grid-column: 1 / -1;
+    grid-row: 2;
+  }
+}
+
+@media (max-width: 390px) {
+  .bifrost-page .about-header {
+    grid-template-columns: minmax(0, 1fr) 90px;
+    gap: 12px;
+  }
+}
+
+/* ==========================================================
+   ABOUT — My journey
+   修改下方变量即可调整图片大小、间距和正文。
+   只作用于 About，不改变其他页面。
+   ========================================================== */
+
+.bifrost-page .about-body {
+  --journey-photo-size: 120px;   /* 城市照片 */
+  --journey-logo-size: 100px;    /* 大学校徽 */
+  --journey-sia-size: 110px;     /* SIA Logo */
+  --journey-gap: 36px;          /* 三列横向间距 */
+  --journey-text-size: 12px;    /* 故事正文大小 */
+  --journey-city-size: 24px;    /* 城市标题大小 */
+  max-width: none;
+}
+
+.bifrost-page .about-body > section > h2,
+.bifrost-page .about-body > h2 {
+  margin: 40px 0 24px;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 28px;
+  font-weight: normal;
+  color: var(--green, #294c3c);
+}
+
+/* 三列布局：无卡片、无边框、无独立背景色 */
+.bifrost-page .journey-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--journey-gap);
+  align-items: stretch;
+  margin: 0 0 36px;
+}
+
+.bifrost-page .journey-card {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  text-align: center;
+  align-items: center;
+  gap: 14px;
+}
+
+/* 清除 Quarto/Pandoc 自动生成的 figure 留白 */
+.bifrost-page .journey-card figure,
+.bifrost-page .journey-card .quarto-figure {
+  margin: 0;
+  width: 100%;
+}
+
+.bifrost-page .journey-photo {
+  width: min(100%, var(--journey-photo-size));
+}
+
+.bifrost-page .journey-photo p,
+.bifrost-page .journey-affiliation p:has(img) {
+  margin: 0;
+}
+
+.bifrost-page .journey-photo img {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin: 0 auto;
+}
+
+/* 城市名、副标题、故事 */
+.bifrost-page .journey-city {
+  width: 100%;
+}
+
+.bifrost-page .journey-city h3 {
+  margin: 0 0 4px;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: var(--journey-city-size);
+  font-weight: normal;
+  color: var(--green, #294c3c);
+  line-height: 1.25;
+}
+
+.bifrost-page .journey-city p,
+.bifrost-page .journey-affiliation p {
+  margin: 0 0 10px;
+  font-size: var(--journey-text-size);
+  line-height: 1.65;
+  color: #44534a;
+}
+
+.bifrost-page .journey-city p:has(em) {
+  color: var(--muted, #66736b);
+  font-size: 14px;
+  margin: 0 0 12px;
+}
+
+/* Logo 区域：在所有城市故事下方形成整齐的第二排 */
+.bifrost-page .journey-affiliation {
+  width: 100%;
+  margin-top: auto;
+  padding-top: 6px;
+}
+
+/* 统一图片占位高度，让大小不同的 Logo 保持视觉中心一致 */
+.bifrost-page .journey-affiliation img.journey-logo {
+  display: block;
+  width: min(100%, var(--journey-logo-size));
+  height: max(var(--journey-logo-size), var(--journey-sia-size));
+  object-fit: contain;
+  margin: 0 auto 10px;
+}
+
+.bifrost-page .journey-sia img.journey-logo {
+  width: min(100%, var(--journey-sia-size));
+}
+
+.bifrost-page .journey-affiliation p:has(strong) {
+  color: var(--green, #294c3c);
+  margin: 0 0 7px;
+}
+
+.bifrost-page .journey-affiliation p:last-child {
+  margin-bottom: 0;
+}
+
+/* Smaller screens: stack the three stories vertically. */
+@media (max-width: 720px) {
+  .bifrost-page .journey-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 40px;
+  }
+
+  .bifrost-page .journey-card {
+    max-width: 440px;
+    width: 100%;
+    margin-inline: auto;
+  }
+
+  .bifrost-page .journey-affiliation {
+    margin-top: 0;
+  }
+}
+
+/* Align the photo, city story, and Logo rows across columns.
+   Older browsers keep the flex layout above. */
+@supports (grid-template-rows: subgrid) {
+  @media (min-width: 721px) {
+    .bifrost-page .journey-grid {
+      grid-template-rows: auto auto auto;
+      row-gap: 14px;
+    }
+
+    .bifrost-page .journey-card {
+      grid-row: span 3;
+      display: grid;
+      grid-template-rows: subgrid;
+      align-items: start;
+      justify-items: center;
+    }
+
+    .bifrost-page .journey-affiliation {
+      margin-top: 0;
+    }
+  }
+}
+
+/* BEYOND ACADEMIA — icons as custom itemize bullets */
+.bifrost-page .about-body .hobby-list {
+  --hobby-icon-size: 16px;
+  --hobby-icon-gap: 8px;
+}
+
+.bifrost-page .about-body .hobby-list ul {
+  list-style: none;
+  margin: 0;
+  padding-inline-start: calc(var(--hobby-icon-size) + var(--hobby-icon-gap) + 4px);
+}
+
+.bifrost-page .about-body .hobby-list li {
+  position: relative;
+  margin: 0 0 6px;
+  padding: 0;
+}
+
+.bifrost-page .about-body .hobby-list li:last-child {
+  margin-bottom: 0;
+}
+
+.bifrost-page .about-body .hobby-list img.hobby-icon {
+  position: absolute;
+  display: block;
+  inset-inline-start: calc(-1 * (var(--hobby-icon-size) + var(--hobby-icon-gap)));
+  top: 0;
+  width: var(--hobby-icon-size);
+  height: 1.7em; /* fallback: the shared body text line-height */
+  height: 1lh;   /* match the actual first text line */
+  object-fit: contain;
+  object-position: center;
+  margin: 0;
+}
+
+/* About 标题独占一行，姓名与邮箱放在下一行 */
+.bifrost-page .about-header .about-title-row {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 6px 18px;
+}
+
+.bifrost-page .about-header .about-title-row .about-title {
+  flex: 0 0 100%;
+}
+
+.bifrost-page .about-header .about-name,
+.bifrost-page .about-header .about-contact-inline {
+  margin: 0;
+}
+
+/* ==========================================================
+   JOURNEY — 插画悬停效果与文字说明
+   ========================================================== */
+
+.bifrost-page .journey-photo[data-tooltip] {
+  position: relative;
+  transition: transform 0.3s ease;
+}
+
+.bifrost-page .journey-photo[data-tooltip] img {
+  transition: filter 0.3s ease;
+}
+
+/* 浮起与轻微放大；不影响周围内容的布局 */
+.bifrost-page .journey-photo[data-tooltip]:hover,
+.bifrost-page .journey-photo[data-tooltip]:focus-visible {
+  transform: translateY(-5px) scale(1.035);
+  z-index: 3;
+}
+
+.bifrost-page .journey-photo[data-tooltip]:hover img,
+.bifrost-page .journey-photo[data-tooltip]:focus-visible img {
+  filter: drop-shadow(0 8px 10px rgba(41, 76, 60, 0.20));
+}
+
+/* 说明文字在图片下缘显示，宽度略大于原插画，
+   避免现有 120px 插画上文字过度换行。 */
+.bifrost-page .journey-photo[data-tooltip]::after {
+  content: attr(data-tooltip);
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  transform: translateX(-50%);
+  box-sizing: border-box;
+  width: min(220px, calc(100vw - 48px));
+  padding: 8px 10px;
+  border-radius: 4px;
+  background: rgba(213, 232, 216, 0.78);
+  color: #294C3C;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 13px;
+  font-style: italic;
+  line-height: 1.45;
+  text-align: center;
+  white-space: normal;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.3s ease, visibility 0.3s ease;
+  pointer-events: none;
+}
+
+.bifrost-page .journey-photo[data-tooltip]:hover::after,
+.bifrost-page .journey-photo[data-tooltip]:focus-visible::after {
+  opacity: 1;
+  visibility: visible;
+}
+
+.bifrost-page .journey-photo[data-tooltip]:focus-visible {
+  outline: 2px solid var(--green2, #42614f);
+  outline-offset: 4px;
+}
+
+/* 支持系统的减少动态效果设置 */
+@media (prefers-reduced-motion: reduce) {
+  .bifrost-page .journey-photo[data-tooltip],
+  .bifrost-page .journey-photo[data-tooltip] img,
+  .bifrost-page .journey-photo[data-tooltip]::after {
+    transition: none;
+  }
+
+  .bifrost-page .journey-photo[data-tooltip]:hover,
+  .bifrost-page .journey-photo[data-tooltip]:focus-visible {
+    transform: none;
+  }
+}

@@ -1,0 +1,65 @@
+/* Bifröst — Teaching dropdown; retain the site's existing palette and layout. */
+#quarto-header .navbar-nav .dropdown-menu {
+  --bs-dropdown-bg: var(--cream, #f7f5ef);
+  --bs-dropdown-border-color: var(--line, #d8ded4);
+  --bs-dropdown-link-color: var(--green, #294c3c);
+  --bs-dropdown-link-hover-bg: #e8eee6;
+  --bs-dropdown-link-hover-color: var(--green, #294c3c);
+  --bs-dropdown-link-active-bg: #e1ebe0;
+  --bs-dropdown-link-active-color: var(--green, #294c3c);
+  border-radius: 4px;
+  padding: 6px 0;
+  min-width: 13.5rem;
+  box-shadow: 0 8px 20px rgba(41, 76, 60, .07);
+}
+
+#quarto-header .navbar-nav .dropdown-item {
+  font-size: 14px;
+  padding: 9px 16px;
+}
+
+/* The trigger is now a dropdown, not a direct link to teaching.html.
+   Identify it by its Courses child, including relative URLs on nested pages. */
+body:has(.teaching-header, .courses-header, .toolbox-header) #quarto-header .navbar-nav
+  li.dropdown:has(a.dropdown-item[href$="courses.html"], a.dropdown-item[href$="courses.qmd"]) > .nav-link {
+  color: var(--green, #294c3c);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 8px;
+  text-decoration-thickness: 2px;
+}
+
+/* Leave enough space below the pinned navbar when jumping to the toolbox. */
+#mathematical-toolbox {
+  scroll-margin-top: 100px;
+}
+
+@media (max-width: 991px) {
+  body:has(.teaching-header, .courses-header, .toolbox-header) #quarto-header .navbar-nav
+    li.dropdown:has(a.dropdown-item[href$="courses.html"], a.dropdown-item[href$="courses.qmd"]) > .nav-link {
+    text-decoration: none;
+    border-left: 2px solid var(--green, #294c3c);
+    padding-left: 12px;
+  }
+  #quarto-header .navbar-nav .dropdown-menu {
+    box-shadow: none;
+  }
+}
+
+/* Teaching menu hierarchy: overview first, followed by two nested entries. */
+#quarto-header .navbar-nav li.dropdown:has(a.dropdown-item[href$="courses.html"], a.dropdown-item[href$="courses.qmd"])
+  .dropdown-item[href$="teaching.html"],
+#quarto-header .navbar-nav li.dropdown:has(a.dropdown-item[href$="courses.html"], a.dropdown-item[href$="courses.qmd"])
+  .dropdown-item[href$="teaching.qmd"] {
+  font-size: 15px;
+  font-weight: 600;
+  padding: 9px 16px 7px;
+}
+
+#quarto-header .navbar-nav li.dropdown:has(a.dropdown-item[href$="courses.html"], a.dropdown-item[href$="courses.qmd"])
+  .dropdown-item:is([href$="courses.html"], [href$="courses.qmd"], [href$="mathematical-toolbox.html"], [href$="mathematical-toolbox.qmd"]) {
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 1.4;
+  padding: 5px 16px 5px 30px;
+}

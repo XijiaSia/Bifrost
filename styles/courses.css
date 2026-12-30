@@ -1,0 +1,145 @@
+/* ==========================================================
+   COURSES — Norns' Blessing
+   标题区沿用 Research 的北欧风格，右侧放置三女神插画。
+   ========================================================== */
+
+.bifrost-page .courses-header {
+  --courses-art-width: 200px;        /* 插画宽度 */
+  --courses-art-caption-size: 13px;  /* 插画说明大小 */
+  --courses-header-gap: 32px;        /* 左右栏间距 */
+  --courses-art-caption-gap: 10px;   /* 插画与说明间距 */
+  --courses-lead-size: clamp(16px, 1.8vw, 22px);
+  --courses-myth-text-size: 16px;
+  --courses-heading-gap: 20px;
+
+  display: grid !important;
+  grid-template-columns: minmax(0, 1fr) var(--courses-art-width);
+  align-items: start;
+  gap: var(--courses-header-gap);
+}
+
+.bifrost-page .courses-header .courses-heading {
+  min-width: 0;
+  min-height: var(--courses-art-width);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-self: start;
+  gap: var(--courses-heading-gap);
+  margin: 0;
+  padding: 0;
+}
+
+.bifrost-page .courses-header .courses-title-group h1 {
+  margin-bottom: 6px;
+}
+
+.bifrost-page .courses-header .courses-title-group .lead-in {
+  max-width: none;
+  margin: 0;
+  font-size: var(--courses-lead-size);
+  color: var(--green2, #42614f);
+}
+
+.bifrost-page .courses-header .courses-myth,
+.bifrost-page .courses-header .courses-myth .myth {
+  margin: 0;
+}
+
+.bifrost-page .courses-header .myth-description {
+  margin: 6px 0 0;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: var(--courses-myth-text-size);
+  font-style: normal;
+  font-weight: normal;
+  color: #44534a;
+  line-height: 1.65;
+}
+
+.bifrost-page .courses-header .myth-description p {
+  margin: 0;
+  font: inherit;
+  color: inherit;
+}
+
+/* 右侧插画和独立说明文字 */
+.bifrost-page .courses-header .courses-art {
+  width: 100%;
+  max-width: var(--courses-art-width);
+  justify-self: end;
+  align-self: start;
+  margin: 0;
+  text-align: center;
+}
+
+.bifrost-page .courses-header .courses-art-image,
+.bifrost-page .courses-header .courses-art-image p,
+.bifrost-page .courses-header .courses-art-image figure,
+.bifrost-page .courses-header .courses-art-image .quarto-figure {
+  width: 100%;
+  margin: 0;
+}
+
+.bifrost-page .courses-header .courses-art-image img,
+.bifrost-page .courses-header .courses-art-image svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin: 0 auto;
+}
+
+.bifrost-page .courses-header .courses-art-caption {
+  margin: var(--courses-art-caption-gap) 0 0;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: var(--courses-art-caption-size);
+  font-style: italic;
+  color: var(--muted, #66736b);
+  line-height: 1.55;
+  text-align: center;
+}
+
+.bifrost-page .courses-header .courses-art-caption p {
+  margin: 0;
+  font: inherit;
+  color: inherit;
+}
+
+.bifrost-page .courses-body {
+  max-width: none;
+}
+
+.bifrost-page .courses-body h2 {
+  font-family: Georgia, "Times New Roman", serif;
+  font-weight: normal;
+}
+
+.bifrost-page .courses-body li {
+  margin-bottom: 8px;
+}
+
+.bifrost-page .courses-body .courses-back {
+  margin-top: 30px;
+}
+
+/* 窄屏保持可阅读性 */
+@media (max-width: 840px) {
+  .bifrost-page .courses-header {
+    --courses-art-width: 155px;
+    --courses-header-gap: 20px;
+  }
+
+  .bifrost-page .courses-header .courses-heading {
+    min-height: 0;
+  }
+}
+
+@media (max-width: 560px) {
+  .bifrost-page .courses-header {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 20px;
+  }
+
+  .bifrost-page .courses-header .courses-art {
+    justify-self: center;
+  }
+}

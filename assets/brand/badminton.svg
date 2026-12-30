@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" role="img" aria-labelledby="title">
+  <title id="title">Badminton — shuttlecock</title>
+  <g transform="rotate(28 16 16)" fill="none" stroke="#42614f" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M12.4 21.3 5.8 6.8Q16 2.9 26.2 6.8L19.6 21.3Z"/>
+    <path d="M11.3 5.2 14.5 21.3M20.7 5.2l-3.2 16.1M8.9 13.8Q16 12 23.1 13.8"/>
+    <path d="M12.4 21.3h7.2v4.3a3.6 3.6 0 0 1-7.2 0Z"/>
+    <path d="M12.4 23.7h7.2"/>
+  </g>
+</svg>

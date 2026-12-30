@@ -1,0 +1,188 @@
+/* ==========================================================
+   TEACHING — header and illustration
+   仅作用于 Teaching 页面；正文和其他页面沿用共享样式。
+   ========================================================== */
+
+.bifrost-page .teaching-header {
+  --teaching-art-width: 200px;       /* 插画宽度 */
+  --teaching-art-caption-size: 13px; /* 插画说明文字大小 */
+  --teaching-header-gap: 32px;       /* 左右两栏间距 */
+  --teaching-art-caption-gap: 10px;  /* 插画与说明文字间距 */
+  --teaching-lead-size: clamp(16px, 1.8vw, 22px); /* 标题下方的教学理念 */
+  --teaching-myth-text-size: 16px;    /* 神话背景正文 */
+  --teaching-heading-gap: 20px;       /* 两块文字之间的最小间距 */
+
+  display: grid !important;
+  grid-template-columns: minmax(0, 1fr) var(--teaching-art-width);
+  align-items: start;
+  gap: var(--teaching-header-gap);
+}
+
+/* Teaching 标题和介绍 */
+.bifrost-page .teaching-header .teaching-heading {
+  min-width: 0;
+  min-height: var(--teaching-art-width);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-self: start;
+  gap: var(--teaching-heading-gap);
+  margin: 0;
+  padding: 0;
+}
+
+/* Teaching 标题与教学理念上下排列，与 Research 保持统一 */
+.bifrost-page .teaching-header .teaching-title-row {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+}
+
+.bifrost-page .teaching-header .teaching-title h1 {
+  margin: 0;
+}
+
+.bifrost-page .teaching-header .teaching-title-row .lead-in {
+  margin: 0;
+  max-width: none;
+  font-size: var(--teaching-lead-size);
+  color: var(--green2, #42614f);
+}
+
+/* 左下方的神话名称与解释 */
+.bifrost-page .teaching-header .teaching-heading .myth {
+  margin: 0;
+}
+
+.bifrost-page .teaching-header .myth-description {
+  margin: 6px 0 0;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: var(--teaching-myth-text-size);
+  font-style: normal;
+  color: #44534a;
+  line-height: 1.65;
+}
+
+.bifrost-page .teaching-header .myth-description p {
+  margin: 0;
+}
+
+/* 插画区域：右对齐，在横线之上 */
+.bifrost-page .teaching-header .teaching-art {
+  width: 100%;
+  max-width: var(--teaching-art-width);
+  justify-self: end;
+  align-self: start;
+  margin: 0;
+  text-align: center;
+}
+
+.bifrost-page .teaching-header .teaching-art-image,
+.bifrost-page .teaching-header .teaching-art-image p,
+.bifrost-page .teaching-header .teaching-art-image figure,
+.bifrost-page .teaching-header .teaching-art-image .quarto-figure {
+  width: 100%;
+  margin: 0;
+}
+
+.bifrost-page .teaching-header .teaching-art-image img {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin: 0 auto;
+}
+
+/* 图片下方的独立正文，可在 teaching.qmd 修改 */
+.bifrost-page .teaching-header .teaching-art-caption {
+  margin: var(--teaching-art-caption-gap) 0 0;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: var(--teaching-art-caption-size);
+  font-style: italic;
+  color: var(--muted, #66736b);
+  line-height: 1.55;
+  text-align: center;
+}
+
+.bifrost-page .teaching-header .teaching-art-caption p {
+  margin: 0;
+  font: inherit;
+  color: inherit;
+}
+
+/* 中等屏幕调整插画大小，与 Research 一致 */
+@media (max-width: 840px) {
+  .bifrost-page .teaching-header {
+    --teaching-art-width: 155px;
+    --teaching-header-gap: 20px;
+  }
+
+  .bifrost-page .teaching-header .teaching-heading {
+    min-height: 0;
+  }
+}
+
+/* 手机端纵向排列，避免标题、插画及说明文字互相挤压 */
+@media (max-width: 560px) {
+  .bifrost-page .teaching-header {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 20px;
+  }
+
+  .bifrost-page .teaching-header .teaching-art {
+    justify-self: center;
+  }
+}
+
+/* 模块标题是入口；课程名称本身不设链接 */
+.bifrost-page .teaching-directory {
+  --teaching-module-gap: 30px;
+  max-width: none;
+}
+
+.bifrost-page .teaching-module {
+  padding: 0 0 var(--teaching-module-gap);
+}
+
+.bifrost-page .teaching-module + .teaching-module {
+  padding-top: var(--teaching-module-gap);
+  border-top: 1px solid var(--line, #d8ded4);
+}
+
+.bifrost-page .teaching-module:last-child {
+  padding-bottom: 0;
+}
+
+.bifrost-page .teaching-module h2 {
+  margin: 0 0 4px;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 28px;
+  font-weight: normal;
+}
+
+.bifrost-page .teaching-module h2 a {
+  text-decoration: none;
+  color: var(--green, #294c3c);
+  cursor: pointer;
+}
+
+.bifrost-page .teaching-module h2 a:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.bifrost-page .teaching-module .myth {
+  margin: 0 0 14px;
+}
+
+.bifrost-page .teaching-module .myth p {
+  margin: 0;
+  font-family: Georgia, "Times New Roman", serif;
+  font-style: italic;
+  color: var(--muted, #66736b);
+}
+
+.bifrost-page .teaching-module ul {
+  margin: 0;
+  padding-left: 1.2em;
+}

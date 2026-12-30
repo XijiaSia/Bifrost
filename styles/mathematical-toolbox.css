@@ -1,0 +1,145 @@
+/* ==========================================================
+   MATHEMATICAL TOOLBOX — Mímisbrunnr
+   标题区参考 Courses 的布局，右侧放置智慧之泉插画。
+   ========================================================== */
+
+.bifrost-page .toolbox-header {
+  --toolbox-art-width: 200px;        /* 插画宽度 */
+  --toolbox-art-caption-size: 13px;  /* 插画说明大小 */
+  --toolbox-header-gap: 32px;        /* 左右栏间距 */
+  --toolbox-art-caption-gap: 10px;   /* 插画与说明间距 */
+  --toolbox-lead-size: clamp(16px, 1.8vw, 22px);
+  --toolbox-myth-text-size: 16px;
+  --toolbox-heading-gap: 20px;
+
+  display: grid !important;
+  grid-template-columns: minmax(0, 1fr) var(--toolbox-art-width);
+  align-items: start;
+  gap: var(--toolbox-header-gap);
+}
+
+.bifrost-page .toolbox-header .toolbox-heading {
+  min-width: 0;
+  min-height: var(--toolbox-art-width);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-self: start;
+  gap: var(--toolbox-heading-gap);
+  margin: 0;
+  padding: 0;
+}
+
+.bifrost-page .toolbox-header .toolbox-title-group h1 {
+  margin-bottom: 6px;
+}
+
+.bifrost-page .toolbox-header .toolbox-title-group .lead-in {
+  max-width: none;
+  margin: 0;
+  font-size: var(--toolbox-lead-size);
+  color: var(--green2, #42614f);
+}
+
+.bifrost-page .toolbox-header .toolbox-myth,
+.bifrost-page .toolbox-header .toolbox-myth .myth {
+  margin: 0;
+}
+
+.bifrost-page .toolbox-header .myth-description {
+  margin: 6px 0 0;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: var(--toolbox-myth-text-size);
+  font-style: normal;
+  font-weight: normal;
+  color: #44534a;
+  line-height: 1.65;
+}
+
+.bifrost-page .toolbox-header .myth-description p {
+  margin: 0;
+  font: inherit;
+  color: inherit;
+}
+
+/* 右侧插画和独立说明文字 */
+.bifrost-page .toolbox-header .toolbox-art {
+  width: 100%;
+  max-width: var(--toolbox-art-width);
+  justify-self: end;
+  align-self: start;
+  margin: 0;
+  text-align: center;
+}
+
+.bifrost-page .toolbox-header .toolbox-art-image,
+.bifrost-page .toolbox-header .toolbox-art-image p,
+.bifrost-page .toolbox-header .toolbox-art-image figure,
+.bifrost-page .toolbox-header .toolbox-art-image .quarto-figure {
+  width: 100%;
+  margin: 0;
+}
+
+.bifrost-page .toolbox-header .toolbox-art-image img,
+.bifrost-page .toolbox-header .toolbox-art-image svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin: 0 auto;
+}
+
+.bifrost-page .toolbox-header .toolbox-art-caption {
+  margin: var(--toolbox-art-caption-gap) 0 0;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: var(--toolbox-art-caption-size);
+  font-style: italic;
+  color: var(--muted, #66736b);
+  line-height: 1.55;
+  text-align: center;
+}
+
+.bifrost-page .toolbox-header .toolbox-art-caption p {
+  margin: 0;
+  font: inherit;
+  color: inherit;
+}
+
+.bifrost-page .toolbox-body {
+  max-width: none;
+}
+
+.bifrost-page .toolbox-body h2 {
+  font-family: Georgia, "Times New Roman", serif;
+  font-weight: normal;
+}
+
+.bifrost-page .toolbox-body li {
+  margin-bottom: 8px;
+}
+
+.bifrost-page .toolbox-body .toolbox-back {
+  margin-top: 30px;
+}
+
+/* 窄屏保持可阅读性 */
+@media (max-width: 840px) {
+  .bifrost-page .toolbox-header {
+    --toolbox-art-width: 155px;
+    --toolbox-header-gap: 20px;
+  }
+
+  .bifrost-page .toolbox-header .toolbox-heading {
+    min-height: 0;
+  }
+}
+
+@media (max-width: 560px) {
+  .bifrost-page .toolbox-header {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 20px;
+  }
+
+  .bifrost-page .toolbox-header .toolbox-art {
+    justify-self: center;
+  }
+}

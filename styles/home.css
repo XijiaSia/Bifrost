@@ -1,0 +1,301 @@
+/* ==========================================================
+   BIFRÖST — homepage only
+   Use this file for the profile, research/teaching entrances,
+   the illustration, and recent research. All content is edited in index.qmd.
+   ========================================================== */
+
+/* PROFILE GRID */
+.bifrost-home > * {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: none;
+  grid-column: 1 / -1;
+}
+
+.bifrost-home .hero {
+  display: grid !important;
+  grid-template-columns: minmax(0, 1fr) clamp(200px, 28vw, 300px) !important;
+  gap: clamp(24px, 4.5vw, 58px);
+  align-items: center;
+  padding: 48px 0 42px;
+}
+
+.bifrost-home .hero > * { min-width: 0; }
+.bifrost-home .hero-text,
+.bifrost-home .hero-text > section {
+  display: block;
+  margin: 0;
+  padding: 0;
+}
+
+/* Department, name, job title, and main introduction */
+.bifrost-home .eyebrow {
+  font-size: 13px;
+  font-weight: 360;
+  color: var(--green2);
+  line-height: 1.45;
+  letter-spacing: .035em;
+  margin: 0 0 12px;
+}
+
+.bifrost-home .hero h1 {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(40px, 5vw, 60px);
+  line-height: 1.12;
+  letter-spacing: -1.7px;
+  font-weight: normal;
+  margin: 0 0 12px;
+}
+
+.bifrost-home .hero-nickname {
+  display: inline !important;
+  font-size: .53em;
+  letter-spacing: -.4px;
+  color: #65796a;
+  white-space: nowrap;
+}
+
+.bifrost-home .subtitle {
+  font-size: 17px;
+  color: var(--green);
+  line-height: 1.5;
+  margin: 0 0 17px;
+}
+
+.bifrost-home .intro {
+  max-width: 620px;
+  font-size: 16px;
+  color: #44534a;
+  line-height: 1.65;
+  margin: 0 0 22px;
+}
+
+/* Markdown creates inner paragraphs for the styled content. */
+.bifrost-home .eyebrow p,
+.bifrost-home .subtitle p,
+.bifrost-home .intro p,
+.bifrost-home .hero-actions p {
+  margin: 0;
+  color: inherit;
+  font-size: inherit;
+  line-height: inherit;
+}
+
+/* CONTACT AND NAVIGATION BUTTONS */
+.bifrost-home .hero-actions,
+.bifrost-home .hero-actions > p {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+  align-items: center;
+}
+
+.bifrost-home .hero-actions .button {
+  background: var(--green);
+  color: white;
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid var(--green);
+  border-radius: 4px;
+  padding: 9px 14px;
+  font-size: 13px;
+  font-weight: bold;
+  white-space: nowrap;
+  text-decoration: none;
+  transition: .15s;
+}
+
+.bifrost-home .hero-actions .button:hover { background: #1c392c; color: white; }
+
+.bifrost-home .hero-actions .button.secondary {
+  color: var(--green);
+  background: transparent;
+  border-color: #94a597;
+}
+
+.bifrost-home .hero-actions .button.secondary:hover { background: #e5ebe3; color: var(--green); }
+
+.bifrost-home .hero-actions .email {
+  font-size: 13px;
+  color: var(--green);
+  padding: 8px 4px;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  max-width: 100%;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  cursor: text;
+  user-select: text;
+  text-decoration: none;
+}
+
+/* HERO ILLUSTRATION — replace the image path in index.qmd later. */
+.bifrost-home .hero-art {
+  display: flex !important;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  max-width: 300px;
+  min-height: 180px;
+  margin: 0 0 0 auto;
+}
+
+.bifrost-home .hero-art p,
+.bifrost-home .hero-art figure,
+.bifrost-home .hero-art .quarto-figure {
+  width: 100%;
+  margin: 0;
+}
+
+.bifrost-home .hero-art-image {
+  display: block;
+  width: 100%;
+  max-width: 270px;
+  height: auto;
+  margin: 0 auto;
+  transform: translate(0px, 20px);
+}
+
+/* The existing bridge is only a calm placeholder until we choose the artwork. */
+.bifrost-home .hero-art-image[src$="bridge.svg"] {
+  opacity: .7;
+}
+
+/* RESEARCH AND TEACHING */
+.bifrost-home .areas {
+  display: grid !important;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) !important;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  padding: 29px 0 32px;
+}
+
+.bifrost-home .area {
+  display: block;
+  min-width: 0;
+  padding: 3px 32px 4px 0;
+  margin: 0;
+}
+
+.bifrost-home .area + .area {
+  padding: 3px 0 4px 32px;
+  border-left: 1px solid var(--line);
+}
+
+.bifrost-home .area h2 {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  font-size: 29px;
+  line-height: 1.2;
+  font-family: Georgia, serif;
+  font-weight: normal;
+  letter-spacing: -1px;
+  margin: 0 0 3px;
+}
+
+.bifrost-home .area h2 .section-icon {
+  width: 31px;
+  height: 31px;
+  flex: 0 0 31px;
+  object-fit: contain;
+  margin: 0;
+}
+
+.bifrost-home .area p {
+  font-size: 15px;
+  line-height: 1.75;
+  color: #4b5a50;
+  max-width: 470px;
+  margin: 0 0 23px;
+}
+
+.bifrost-home .area .myth { margin: 0 0 19px; }
+
+.bifrost-home .area .myth p {
+  font-size: 19px;
+  line-height: 1.6;
+  color: #6b7b68;
+  margin: 0;
+}
+
+.bifrost-home .area p:last-child { margin-bottom: 0; }
+
+/* RECENT RESEARCH */
+.bifrost-home .details {
+  display: block !important;
+  padding: 40px 0 44px;
+}
+
+.bifrost-home .details > section { margin: 0; }
+
+.bifrost-home .details h2 {
+  font-family: Georgia, serif;
+  font-weight: normal;
+  font-size: 27px;
+  line-height: 1.25;
+  letter-spacing: -.5px;
+  margin: 0 0 18px;
+}
+
+.bifrost-home .publication {
+  border-top: 1px solid var(--line);
+  padding: 17px 0 0;
+}
+
+.bifrost-home .publication .pubtype {
+  display: inline-block;
+  font-size: 12px;
+  color: #267644;
+  background-color: #d5e8d8;
+  padding: 2px 8px;
+  border-radius: 12px;
+  margin-bottom: 5px;
+}
+
+.bifrost-home .publication strong {
+  display: block;
+  color: var(--ink);
+  font-weight: 600;
+  font-size: 16px;
+  line-height: 1.55;
+}
+
+.bifrost-home .publication p {
+  font-size: 14px;
+  line-height: 1.7;
+  color: var(--muted);
+  margin: 7px 0 0;
+}
+
+.bifrost-home .publication p:first-child { margin-top: 0; }
+.bifrost-home .publication p:nth-child(2) { margin-top: 0; }
+
+/* MOBILE */
+@media (max-width: 720px) {
+  .bifrost-home .hero {
+    grid-template-columns: minmax(0, 1fr) !important;
+    padding: 34px 0 30px;
+    gap: 26px;
+  }
+  .bifrost-home .hero h1 { font-size: clamp(35px, 9.5vw, 50px); }
+  .bifrost-home .hero-art { max-width: 190px; min-height: 0; margin: 0 auto; }
+  .bifrost-home .areas { grid-template-columns: minmax(0, 1fr) !important; padding: 0; }
+  .bifrost-home .area,
+  .bifrost-home .area + .area { padding: 25px 0; border-left: none; }
+  .bifrost-home .area + .area { border-top: 1px solid var(--line); }
+}
+
+/* Publication links */
+
+.bifrost-home .publication a {
+  color: var(--green, #294c3c);
+  text-decoration: none;
+}
+
+.bifrost-home .publication a:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-thickness: 1px;
+}
