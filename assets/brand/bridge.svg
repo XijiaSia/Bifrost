@@ -1,9 +1,8 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 64" role="img" aria-labelledby="title">
-  <title id="title">Bifröst — rainbow bridge</title>
-  <g fill="none" stroke-width="3.8" stroke-linecap="round">
-    <path d="M10 56 A50 50 0 0 1 110 56" stroke="#294c3c"/>
-    <path d="M22 56 A38 38 0 0 1 98 56" stroke="#52745d"/>
-    <path d="M34 56 A26 26 0 0 1 86 56" stroke="#819787"/>
-    <path d="M46 56 A14 14 0 0 1 74 56" stroke="#afbcab"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 58" role="img" aria-label="Bifröst bridge">
+  <g fill="none" stroke-width="4" stroke-linecap="round">
+    <path d="M8 49 Q60 -32 112 49" stroke="#294c3c"/>
+    <path d="M20 49 Q60 -12 100 49" stroke="#52745d"/>
+    <path d="M32 49 Q60 7 88 49" stroke="#819787"/>
+    <path d="M44 49 Q60 28 76 49" stroke="#afbcab"/>
   </g>
 </svg>

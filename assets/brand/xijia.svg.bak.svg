@@ -1,9 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="700" height="1000" viewBox="0 0 700 1000" role="img" aria-labelledby="title">
-  <title id="title">XJL personal seal</title>
-  <rect width="700" height="1000" rx="40" fill="#294C3C"/>
-  <g fill="#F7F5EF">
-    <path d="M60 45 L277 278 L277 476 L60 709 L60 585.74873 L254.41405 377 L60 168.25127 Z"/>
-    <path d="M60 45 L277 278 L277 476 L60 709 L60 585.74873 L254.41405 377 L60 168.25127 Z" transform="translate(700 0) scale(-1 1)"/>
-    <path d="M308 45 H392 V861 H556 V750 H640 V945 H60 V750 H144 V861 H308 Z"/>
-  </g>
-</svg>

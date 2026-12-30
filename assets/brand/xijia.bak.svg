@@ -1,9 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="700" height="1000" viewBox="0 0 700 1000" role="img" aria-labelledby="title">
-  <title id="title">LXJ personal seal</title>
-  <path d="M110 8 Q350 -8 590 8 Q688 8 692 110 Q708 500 692 890 Q688 992 590 992 Q350 1008 110 992 Q12 992 8 890 Q-8 500 8 110 Q12 8 110 8 Z" fill="#294C3C"/>
-  <g fill="#F7F5EF">
-    <path d="M60 45 L277 278 L277 476 L60 709 L60 585.75 L254.43 377 L60 168.25 Z"/>
-    <path d="M60 45 L277 278 L277 476 L60 709 L60 585.75 L254.43 377 L60 168.25 Z" transform="translate(700 0) scale(-1 1)"/>
-    <path d="M308 45 H392 V861 H556 V750 H640 V945 H60 V750 H144 V861 H308 Z"/>
-  </g>
-</svg>
